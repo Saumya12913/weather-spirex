@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="clear-day">
+  <main class="app">
+    <header class="topbar">
+      <form id="search-form" class="search" autocomplete="off" role="search">
+        <label for="city-input" class="sr-only">City name</label>
+        <input id="city-input" type="search" placeholder="Search for a city" required>
+        <button type="submit">Search</button>
+        <button type="button" id="locate-btn" class="ghost" title="Use my location">Use my location</button>
+      </form>
+      <div class="unit-toggle" role="group" aria-label="Temperature unit">
+        <button type="button" data-unit="c" class="active" aria-pressed="true">°C</button>
+        <button type="button" data-unit="f" aria-pressed="false">°F</button>
+      </div>
+    </header>
+
+    <ul id="recent" class="recent" aria-label="Recent searches"></ul>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="weather" class="weather" hidden>
+      <div class="hero">
+        <p class="place"><span id="place-name"></span> <span id="place-region"></span></p>
+        <p class="temp"><span id="temp">--</span><span class="deg">°</span></p>
+        <p class="condition"><span id="icon" aria-hidden="true"></span> <span id="condition"></span></p>
+        <p class="feels">Feels like <span id="feels">--</span>° · High <span id="hi">--</span>° · Low <span id="lo">--</span>°</p>
+      </div>
+
+      <dl class="metrics">
+        <div><dt>Humidity</dt><dd id="humidity">--</dd></div>
+        <div><dt>Wind</dt><dd id="wind">--</dd></div>
+        <div><dt>Pressure</dt><dd id="pressure">--</dd></div>
+        <div><dt>Local time</dt><dd id="local-time">--</dd></div>
+      </dl>
+
+      <ol id="forecast" class="forecast" aria-label="5-day forecast"></ol>
+    </section>
+
+    <footer class="foot">Data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
